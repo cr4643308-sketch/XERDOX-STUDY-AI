@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "Profile": {
+      "title": "User Profile",
+      "description": "User account data and settings.",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "description": "The user's chosen display name." },
+        "tier": { "type": "string", "enum": ["free", "paid"], "description": "The user's subscription level." },
+        "avatar_url": { "type": "string", "format": "uri", "description": "URL to the user's profile picture." },
+        "current_theme": { "type": "string", "description": "The user's preferred theme color." },
+        "email": { "type": "string", "format": "email", "description": "The user's email address." }
+      },
+      "required": ["username", "tier", "email"]
+    },
+    "Thread": {
+      "title": "Chat Thread",
+      "description": "A conversation session containing multiple messages.",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "description": "The ID of the user who owns this thread." },
+        "title": { "type": "string", "description": "The title of the chat thread." },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the thread was created." }
+      },
+      "required": ["user_id", "title", "created_at"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "An individual message within a thread.",
+      "type": "object",
+      "properties": {
+        "thread_id": { "type": "string", "description": "The ID of the thread this message belongs to." },
+        "user_id": { "type": "string", "description": "The ID of the user who sent the message." },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "The sender's role." },
+        "content": { "type": "string", "description": "The text content of the message." },
+        "created_at": { "type": "string", "format": "date-time", "description": "When the message was sent." }
+      },
+      "required": ["thread_id", "user_id", "role", "content", "created_at"]
+    }
+  },
+  "firestore": {
+    "/profiles/{userId}": {
+      "schema": "Profile",
+      "description": "Stores user profile information."
+    },
+    "/threads/{threadId}": {
+      "schema": "Thread",
+      "description": "Stores chat thread metadata."
+    },
+    "/threads/{threadId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Stores messages within a specific thread."
+    }
+  }
+}

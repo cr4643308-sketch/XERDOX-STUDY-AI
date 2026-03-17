@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-minecraft: "Press Start 2P", system-ui;
+}
+
+/* Floating "Made by Ravi" Animation */
+.made-by-ravi {
+  position: fixed;
+  top: 20px;
+  pointer-events: none;
+  animation: float-horizontal 20s linear infinite;
+  font-family: "Press Start 2P", cursive;
+  font-size: 10px;
+  color: rgba(168, 85, 247, 0.6);
+  text-shadow: 0 0 10px #A855F7;
+  z-index: 50;
+}
+
+@keyframes float-horizontal {
+  0% { left: -20%; }
+  100% { left: 120%; }
+}
+
+/* 3D Pulsing Orb for Send Button */
+.send-orb {
+  background: radial-gradient(circle at 30% 30%, #A855F7 0%, #6366F1 100%);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5), inset -5px -5px 15px rgba(0,0,0,0.3), inset 5px 5px 15px rgba(255,255,255,0.4);
+  animation: orb-pulse 2s infinite ease-in-out;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.send-orb:hover {
+  transform: scale(1.1);
+}
+
+.send-orb:active {
+  transform: scale(0.95);
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 0 35px rgba(168, 85, 247, 0.8); }
+}
+
+/* Star Animation for User Messages */
+.stars-animation {
+  background-image: 
+    radial-gradient(1px 1px at 20px 30px, #eee, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 50px 160px, #ddd, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 160px 120px, #ddd, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: stars-move 100s linear infinite;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes stars-move {
+  from { background-position: 0 0; }
+  to { background-position: 0 1000px; }
+}
+
+/* Cloud Animation for Assistant Messages */
+.clouds-animation {
+  background: url('https://www.transparenttextures.com/patterns/clouds.png');
+  background-size: 300px;
+  animation: clouds-move 60s linear infinite;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes clouds-move {
+  from { background-position: 0 0; }
+  to { background-position: 1000px 0; }
+}
+
+.clip-path-triangle {
+  clip-path: polygon(100% 0, 0 0, 100% 100%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #A855F7;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c084fc;
+}
